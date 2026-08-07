@@ -1,7 +1,8 @@
-# Credit_card_financial_dashboard
-Power BI Dashboard
--- SQL Query to create and import data from csv files:
+# Credit Card Financial Power BI Dashboard
+#Project Objective
+To develop a comprehensive credit card weekly dashboard that provides real-time insights into key performance metrics and trends, enabling stakeholders to monitor and analyze credit card operations effectively.
 
+-- SQL Query to create and import data from csv files:
 -- 0. Create a database 
 CREATE DATABASE ccdb;
 
