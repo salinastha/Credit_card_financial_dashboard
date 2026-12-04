@@ -1,85 +1,40 @@
 # Credit Card Financial Power BI Dashboard
-#Project Objective
-To develop a comprehensive credit card weekly dashboard that provides real-time insights into key performance metrics and trends, enabling stakeholders to monitor and analyze credit card operations effectively.
 
--- SQL Query to create and import data from csv files:
--- 0. Create a database 
-CREATE DATABASE ccdb;
+## Goal
+Monitor weekly credit card performance (revenue, transactions, credit
+utilization and delinquency) and show how it varies by card category and
+customer group.
 
--- 1. Create cc_detail table
+## Dataset
+- Source: Credit card financial data provided by Rishabh Mishra:
+  https://github.com/rishabhnmishra/Credit_Card_Financial_Dashboard
+- Structure: Two tables loaded into a PostgreSQL database and linked
+  by `Client_Num`:
+  - `cc_detail`: card and transaction data (card category, credit limit,
+    revolving balance, transaction amount and count, utilization ratio,
+    interest earned, delinquency, weekly date fields)
+  - `cust_detail`: customer data (age, gender, education, marital status,
+    state, job, income, satisfaction score, and car, house and loan ownership)
+- Database setup: See [`create_tables.sql`](create_tables.sql) for the
+  PostgreSQL table definitions.
 
-CREATE TABLE cc_detail (
-    Client_Num INT,
-    Card_Category VARCHAR(20),
-    Annual_Fees INT,
-    Activation_30_Days INT,
-    Customer_Acq_Cost INT,
-    Week_Start_Date DATE,
-    Week_Num VARCHAR(20),
-    Qtr VARCHAR(10),
-    current_year INT,
-    Credit_Limit DECIMAL(10,2),
-    Total_Revolving_Bal INT,
-    Total_Trans_Amt INT,
-    Total_Trans_Ct INT,
-    Avg_Utilization_Ratio DECIMAL(10,3),
-    Use_Chip VARCHAR(10),
-    Exp_Type VARCHAR(50),
-    Interest_Earned DECIMAL(10,3),
-    Delinquent_Acc VARCHAR(5)
-);
+## Tools
+Power BI, DAX, PostgreSQL
 
-
--- 2. Create cc_detail table
-
-CREATE TABLE cust_detail (
-    Client_Num INT,
-    Customer_Age INT,
-    Gender VARCHAR(5),
-    Dependent_Count INT,
-    Education_Level VARCHAR(50),
-    Marital_Status VARCHAR(20),
-    State_cd VARCHAR(50),
-    Zipcode VARCHAR(20),
-    Car_Owner VARCHAR(5),
-    House_Owner VARCHAR(5),
-    Personal_Loan VARCHAR(5),
-    Contact VARCHAR(50),
-    Customer_Job VARCHAR(50),
-    Income INT,
-    Cust_Satisfaction_Score INT
-);
-
-
--- 3. Copy csv data into SQL (remember to update the file name and file location in below query)
-
--- copy cc_detail table
-
-COPY cc_detail
-FROM 'D:\credit_card.csv' 
-DELIMITER ',' 
-CSV HEADER;
-
-
--- copy cust_detail table
-
-COPY cust_detail
-FROM 'D:\customer.csv' 
-DELIMITER ',' 
-CSV HEADER;
-
-
-
--- If you are getting below error, then use the below point:  
-   -- ERROR:  date/time field value out of range: "0"
-   -- HINT:  Perhaps you need a different "datestyle" setting.
-
--- Check the Data in Your CSV File: Ensure date column values are formatted correctly and are in a valid format that PostgreSQL can recognize (e.g., YYYY-MM-DD). And correct any incorrect or missing date values in the CSV file. 
-   -- or
--- Update the Datestyle Setting: Set the datestyle explicitly for your session using the following command:
-SET datestyle TO 'ISO, DMY';
-
--- Now, try to COPY the csv files!
-
-
-
+## What I Did
+1. Created the two tables in PostgreSQL and loaded the data
+2. Connected Power BI to the database and cleaned the data in Power Query
+3. Wrote DAX measures for the key metrics
+4. Designed an interactive dashboard with weekly trends and filters
+   
+## Dashboard
+- [Customer Dashboard (PDF)](Credit_card_customer_dashboard.pdf)
+- [Transaction Dashboard (PDF)](Credit_card_transaction_dashboard.pdf)
+- [DAX Queries (PDF)](DAX%20Queries.pdf)
+  
+## Acknowledgement
+This project was built while following the tutorial
+"POWER BI Full PROJECT for Data Analysis" by Rishabh Mishra
+(https://www.youtube.com/watch?v=8XoDVwWdaqI). The dataset is from the
+tutorial. I recreated the database setup, DAX measures and dashboard myself
+to practice the end-to-end workflow.
